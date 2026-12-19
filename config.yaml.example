@@ -1,0 +1,45 @@
+# Copy this to config.yaml and fill in your values.
+llm_provider: "gemini_api"
+gemini_model: "gemini-3.5-flash-lite"
+
+# Split large notebooks into Gemini requests that fit free-tier token limits.
+# Raise batch_delay_seconds if a model needs a longer pause between batches.
+batch_delay_seconds: 60
+batch_max_input_tokens: 120000
+
+# Per-note-type coaching thresholds (milliseconds) for "Good" (ease=3) reviews
+latency_thresholds_ms:
+  SRS-Exact: 15000      # 15s for single token / formula
+  SRS-Cloze: 15000      # 15s for ordered lists / cloze
+  SRS-Compare: 30000    # 30s for trade-off comparisons
+  SRS-Failure: 45000    # 45s for symptom -> root cause + first metric
+  SRS-Scenario: 120000  # 120s for constrained architecture scenarios (or hint-used)
+
+subjects:
+  - name: "LangChain and RAG"
+    enabled: true
+    source_type: "notebooklm"          # Options: "notebooklm", "markdown_dir"
+    source_id: "your_notebook_id_here" # NotebookLM ID or local directory path
+    anki_deck: "Study::LangChain-RAG"
+    max_answer_seconds: 180            # Raises Anki maxTaken cap from 60s -> 180s
+    persona: "Staff Software Engineer conducting a rigorous technical interview"
+    card_mix:
+      SRS-Exact: 0.15
+      SRS-Cloze: 0.15
+      SRS-Compare: 0.25
+      SRS-Failure: 0.20
+      SRS-Scenario: 0.25
+
+  - name: "Personal Finance"
+    enabled: false
+    source_type: "markdown_dir"
+    source_id: "./notes/finance"
+    anki_deck: "Study::Personal-Finance"
+    max_answer_seconds: 180
+    persona: "Disciplined institutional risk manager testing setups and risk rules"
+    card_mix:
+      SRS-Exact: 0.20
+      SRS-Cloze: 0.20
+      SRS-Compare: 0.20
+      SRS-Failure: 0.20
+      SRS-Scenario: 0.20
